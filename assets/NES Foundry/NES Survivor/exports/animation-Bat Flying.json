@@ -1,0 +1,69 @@
+{
+  "format": "nes-foundry-animation",
+  "version": 1,
+  "name": "Bat Flying",
+  "ticksPerSecond": 60,
+  "playbackMode": "loop",
+  "metasprites": [
+    {
+      "name": "Bat",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "x": -8,
+          "y": -8,
+          "tile": 10,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -8,
+          "tile": 11,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "name": "Bat2",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "x": -8,
+          "y": -8,
+          "tile": 12,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -8,
+          "tile": 13,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "metasprite": 0,
+      "durationTicks": 12
+    },
+    {
+      "metasprite": 1,
+      "durationTicks": 12
+    }
+  ]
+}

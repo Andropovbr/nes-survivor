@@ -1,0 +1,159 @@
+{
+  "format": "nes-foundry-animation",
+  "version": 1,
+  "name": "Soldier Walking",
+  "ticksPerSecond": 60,
+  "playbackMode": "loop",
+  "metasprites": [
+    {
+      "name": "Soldier",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "x": -8,
+          "y": -8,
+          "tile": 1,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -8,
+          "tile": 2,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": true,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -8,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -16,
+          "y": 0,
+          "tile": 3,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -8,
+          "y": 0,
+          "tile": 4,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "tile": 5,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "name": "Soldier2",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "x": -8,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": true,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -8,
+          "y": -8,
+          "tile": 1,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": -8,
+          "tile": 2,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -16,
+          "y": 0,
+          "tile": 3,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": -8,
+          "y": 0,
+          "tile": 6,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "tile": 7,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "metasprite": 0,
+      "durationTicks": 12
+    },
+    {
+      "metasprite": 1,
+      "durationTicks": 12
+    }
+  ]
+}
