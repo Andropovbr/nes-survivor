@@ -5,6 +5,24 @@ local failures = {}
 local endFrames = 0
 local testPhase = "START_GAME"
 local phaseTimer = 0
+-- Override in a test copy when validating a specific tuning value.
+local expectedHpGain = nil
+-- PlayerState starts at $034F in the ROM link map (x, y, hp, max_hp).
+local playerHpAddress = 0x0351
+local playerMaxHpAddress = 0x0352
+local hpBefore = 4
+local maxHpBefore = 5
+local hpGain
+
+local function hpChoiceText(cursor)
+    local label = "2. MAX HP"
+    if hpGain >= 100 then
+        label = "2.MAXHP"
+    elseif hpGain >= 10 then
+        label = "2. MAXHP"
+    end
+    return string.format("| %s %s+%d|", cursor, label, hpGain)
+end
 
 local function check(condition, message)
     if not condition then
@@ -71,6 +89,11 @@ emu.addEventCallback(function()
             local bnsText = readText(1, 16, 4)
             check(bnsText == "BNS:", "HUD missing BNS: label, got: " .. bnsText)
 
+            check(emu.read(playerHpAddress, emu.memType.nesDebug) == maxHpBefore and
+                  emu.read(playerMaxHpAddress, emu.memType.nesDebug) == maxHpBefore,
+                  "Player HP fixture did not find a full-health player")
+            emu.write(playerHpAddress, hpBefore, emu.memType.nesDebug)
+
             -- Spawn XP gems directly at player position (116, 108) to trigger level up
             -- gem_x at $03A9, gem_y at $03B1, gem_active at $03B9, gem_drop_units at $03C1, pool_high_water at $03D1
             for i = 0, 4 do
@@ -95,7 +118,11 @@ emu.addEventCallback(function()
             local choice1 = readText(13, 8, 16)
             check(choice1 == "| > 1. SWORD +1|", "Choice 1 text incorrect, got: " .. choice1)
             local choice2 = readText(14, 8, 16)
-            check(choice2 == "|   2. MAX HP+1|", "Choice 2 text incorrect, got: " .. choice2)
+            local shownGain = tonumber(choice2:match("%+(%d+)|$"))
+            check(shownGain ~= nil and shownGain >= 1 and shownGain <= 255,
+                  "Choice 2 must show a valid HP gain, got: " .. choice2)
+            hpGain = expectedHpGain or shownGain or 1
+            check(choice2 == hpChoiceText(" "), "Choice 2 text incorrect, got: " .. choice2)
             local choice3 = readText(15, 8, 16)
             check(choice3 == "|   3. SPEED +1|", "Choice 3 text incorrect, got: " .. choice3)
 
@@ -112,7 +139,7 @@ emu.addEventCallback(function()
             local choice1 = readText(13, 8, 16)
             local choice2 = readText(14, 8, 16)
             check(choice1 == "|   1. SWORD +1|", "Choice 1 cursor not cleared, got: " .. choice1)
-            check(choice2 == "| > 2. MAX HP+1|", "Choice 2 cursor not set, got: " .. choice2)
+            check(choice2 == hpChoiceText(">"), "Choice 2 cursor not set, got: " .. choice2)
         elseif phaseTimer == 20 then
             testPhase = "VERIFY_RESUME"
             phaseTimer = 0
@@ -126,6 +153,17 @@ emu.addEventCallback(function()
 
             local lvText = readText(0, 28, 4)
             check(lvText == "LV02", "HUD level did not advance to LV02, got: " .. lvText)
+
+            local hpAfter = emu.read(playerHpAddress, emu.memType.nesDebug)
+            local maxHpAfter = emu.read(playerMaxHpAddress, emu.memType.nesDebug)
+            check(hpAfter == math.min(hpBefore + hpGain, 255), "Unexpected current HP: " .. hpAfter)
+            check(maxHpAfter == math.min(maxHpBefore + hpGain, 255), "Unexpected max HP: " .. maxHpAfter)
+            local filledTiles = math.floor(hpAfter * 6 / math.max(maxHpAfter, 1))
+            for offset = 0, 5 do
+                local tile = emu.read(0x2005 + offset, emu.memType.nesPpuDebug)
+                check(tile == (offset < filledTiles and 0x14 or 0x13),
+                      "HP bar tile did not refresh at offset " .. offset)
+            end
 
             testPhase = "DONE"
         end

@@ -7,6 +7,12 @@
 #define MAX_EQUIPPED_WEAPONS    4U
 #define LEVEL_UP_CHOICE_COUNT   3U
 #define LEVEL_UP_MAX_TABLE_LEVEL 10U
+#ifndef LEVEL_UP_HP_GAIN
+#define LEVEL_UP_HP_GAIN         1U /* added to both maximum and current HP */
+#endif
+#if LEVEL_UP_HP_GAIN < 1U || LEVEL_UP_HP_GAIN > UINT8_MAX
+#error "Level-up HP gain must be between 1 and 255"
+#endif
 #define WEAPON_SLOT_EMPTY        0xFFU
 #define BONUS_SLOT_EMPTY         0xFFU
 #define MAX_PLAYABLE_CHARACTERS 8U

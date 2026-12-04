@@ -1,5 +1,17 @@
 # Registro de Desenvolvimento da Branch: hud-xp-levelup
 
+## 2026-12-03 — Bônus de HP máximo configurável
+
+A segunda escolha do menu de nível soma `LEVEL_UP_HP_GAIN` ao HP atual e ao máximo. O ajuste fica em `include/tuning.h`, com padrão 1 e faixa de 1 a 255. Cada total satura em 255. `src/screen.c` usa o mesmo valor para montar o rótulo em tempo de compilação e acomoda até três dígitos na linha de 16 tiles. O Makefile recompila a ROM quando `tuning.h` muda.
+
+```c
+player.max_hp = apply_level_up_hp_gain(player.max_hp);
+player.hp = apply_level_up_hp_gain(player.hp);
+```
+
+- **Recursos** O build padrão ocupa 10.370 bytes de PRG-ROM, incluindo `DATA` e os vetores, 26 bytes a mais que `c2c8675`. RAM geral, Zero Page, OAM shadow e CHR-ROM têm delta de 0 bytes e ocupam 219, 28, 256 e 8.192 bytes, respectivamente. Impacto de desempenho: não medido.
+- **Validação** `make clean test` passou com avisos tratados como erros. `make test-runtime` passou em uma instância portátil do Mesen 2 com o controle de NES configurado. Builds separados com `make test` passaram com ganhos de 10 e 255. O cenário de level-up no Mesen verificou rótulo, confirmação pelo controle, HUD e os dois valores de HP com ganhos de 1, 10 e 255. A compilação rejeitou ganhos de 0 e 256.
+
 ## 2026-09-06 — Adição de HUD em Background, Progressão de XP e Menu de Level-Up
 
 ### O que mudou

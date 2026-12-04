@@ -4,6 +4,7 @@
 
 #include "hud.h"
 #include "nes.h"
+#include "tuning.h"
 
 #define SCREEN_NAMETABLE_BASE UINT16_C(0x2000)
 #define SCREEN_TILE_COLUMNS    32U
@@ -43,7 +44,25 @@ static const uint8_t modal_row_top[]     = "+--------------+";
 static const uint8_t modal_row_title[]   = "|  LEVEL UP!   |";
 static const uint8_t modal_row_empty[]   = "|              |";
 static const uint8_t modal_row_choice1[] = "|   1. SWORD +1|";
-static const uint8_t modal_row_choice2[] = "|   2. MAX HP+1|";
+/* Compact the label so its decimal gain fits in the same 16-tile row. */
+static const uint8_t modal_row_choice2[LEVEL_UP_MODAL_COL_COUNT + 1U] = {
+    '|', ' ', ' ', ' ', '2', '.',
+#if LEVEL_UP_HP_GAIN < 100U
+    ' ',
+#endif
+    'M', 'A', 'X',
+#if LEVEL_UP_HP_GAIN < 10U
+    ' ',
+#endif
+    'H', 'P', '+',
+#if LEVEL_UP_HP_GAIN >= 100U
+    '0' + LEVEL_UP_HP_GAIN / 100U,
+#endif
+#if LEVEL_UP_HP_GAIN >= 10U
+    '0' + LEVEL_UP_HP_GAIN / 10U % 10U,
+#endif
+    '0' + LEVEL_UP_HP_GAIN % 10U, '|', 0U
+};
 static const uint8_t modal_row_choice3[] = "|   3. SPEED +1|";
 static const uint8_t modal_row_bottom[]  = "+--------------+";
 

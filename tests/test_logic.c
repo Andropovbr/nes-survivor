@@ -778,6 +778,8 @@ static void test_sword_screen_edges_and_oam_saturation(void)
 
 static void test_player_xp_and_level_up(void)
 {
+    uint16_t upgraded_hp = PLAYER_INITIAL_HP + LEVEL_UP_HP_GAIN;
+
     player_init();
     CHECK(player_level() == 1U);
     CHECK(player_xp() == 0U);
@@ -800,14 +802,17 @@ static void test_player_xp_and_level_up(void)
     CHECK(player_xp() == 5U);
     CHECK(player_level_up_pending() == 1U);
 
-    /* Apply level up choice 1 (Max HP + 1) */
+    /* Apply the Max HP choice at full health. */
     player_apply_level_up(1U);
     CHECK(player_level() == 2U);
     CHECK(player_xp() == 0U);
     CHECK(player_next_level_xp() == 12U);
     CHECK(player_level_up_pending() == 0U);
-    CHECK(player_max_hp() == (uint8_t)(PLAYER_INITIAL_HP + 1U));
-    CHECK(player_hp() == (uint8_t)(PLAYER_INITIAL_HP + 1U));
+    if (upgraded_hp > UINT8_MAX) {
+        upgraded_hp = UINT8_MAX;
+    }
+    CHECK(player_max_hp() == upgraded_hp);
+    CHECK(player_hp() == upgraded_hp);
 
     /* Test carry-over XP */
     player_add_xp(15U);
@@ -864,6 +869,27 @@ static void test_player_xp_and_level_up(void)
     player_add_xp(65535U);
     CHECK(player_xp() == UINT16_MAX);
     CHECK(player_level_up_pending() == 1U);
+}
+
+static void test_level_up_hp_gain_at_partial_health_and_cap(void)
+{
+    uint16_t hp_after_gain = PLAYER_INITIAL_HP - 1U + LEVEL_UP_HP_GAIN;
+    uint16_t max_after_gain = PLAYER_INITIAL_HP + LEVEL_UP_HP_GAIN;
+    uint8_t choice;
+
+    player_init();
+    CHECK(player_take_contact_damage() == 1U);
+    player_add_xp(player_next_level_xp());
+    player_apply_level_up(1U);
+    CHECK(player_hp() == (hp_after_gain > UINT8_MAX ? UINT8_MAX : hp_after_gain));
+    CHECK(player_max_hp() == (max_after_gain > UINT8_MAX ? UINT8_MAX : max_after_gain));
+
+    for (choice = 0U; choice < UINT8_MAX; ++choice) {
+        player_add_xp(player_next_level_xp());
+        player_apply_level_up(1U);
+    }
+    CHECK(player_hp() == UINT8_MAX);
+    CHECK(player_max_hp() == UINT8_MAX);
 }
 
 static void test_xp_gem_collection_and_player_xp_integration(void)
@@ -1023,7 +1049,7 @@ static void test_hud_buffering(void)
 
     /* Advance to level 2 */
     player_add_xp(2U);
-    player_apply_level_up(1U); /* Level = 2, max_hp = 6, hp = 5, xp = 0, next_level_xp = 12 */
+    player_apply_level_up(1U); /* Level = 2, xp = 0, next_level_xp = 12 */
     hud_notify_hp_changed();
     hud_notify_xp_changed();
     hud_notify_level_changed();
@@ -1106,6 +1132,7 @@ int main(void)
     test_player_diagonal_and_bounds();
     test_player_contact_damage_and_cooldown();
     test_player_xp_and_level_up();
+    test_level_up_hp_gain_at_partial_health_and_cap();
     test_animation_duration_and_loop();
     test_metasprite_rendering_and_idle_flip();
     test_automatic_sword_attack_and_rendering();

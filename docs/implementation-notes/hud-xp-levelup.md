@@ -31,9 +31,26 @@ Adicionar um HUD tradicional usando sprites (OAM) consumiria entre 15 a 30 sprit
 5. **Estado e Modal de Level-Up (`GAME_STATE_LEVEL_UP`):**
    - Pausa determinística: movimentação do jogador, perseguição dos morcegos, ataques de espada, temporizadores e coleta de gemas são congelados.
    - Todos os sprites de gameplay são ocultados da OAM (`screen_hide_all_sprites()`) para evitar sobreposição indesejada no diálogo.
-   - Uma janela central de 16x8 tiles é desenhada na Nametable 0 (linhas 10-17) com 3 opções placeholder (Espada +1, Max HP +1, Speed +1).
+   - Uma janela central de 16×8 tiles é desenhada na Nametable 0 (linhas 10–17). `MAX HP` aplica um bônus. Espada e velocidade ainda são opções reservadas.
    - Direcionais Cima/Baixo movem o cursor `>` (com atualização realizada estritamente durante o VBlank no NMI para evitar corte de scanline e decaimento de DRAM da OAM), e o botão A ou START confirma.
-   - A confirmação aplica a melhoria (ex: Max HP aumenta vida máxima e atual em 1), deduz a XP necessária, atualiza o HUD, apaga o modal restaurando o fundo e retorna para `GAME_STATE_PLAYING` (ou encadeia novo modal se houver outro nível pendente).
+   - A confirmação aplica o bônus escolhido, deduz a XP necessária, atualiza o HUD, restaura o fundo e retorna para `GAME_STATE_PLAYING` ou abre o próximo modal de nível pendente.
+
+## Bônus de HP máximo configurável
+
+`LEVEL_UP_HP_GAIN` em `include/tuning.h` define o valor mostrado no menu e aplicado ao HP máximo e ao HP atual. O padrão é 1, com faixa de 1 a 255. Uma partida em que o jogador chega ao menu com 4/5 HP passa para 5/6 com o padrão. Cada valor satura em 255.
+
+```c
+case 1U:
+    player.max_hp = apply_level_up_hp_gain(player.max_hp);
+    player.hp = apply_level_up_hp_gain(player.hp);
+    break;
+```
+
+O compilador calcula os dígitos do ganho para gravá-los na linha do menu em PRG-ROM. A linha compacta espaços para acomodar dois ou três dígitos nos mesmos 16 tiles. O menu reaproveita a transferência de VRAM e a coluna do cursor existentes.
+
+O cenário automatizado do Mesen abre o menu com o jogador ferido, navega até a segunda opção e confirma com A. Ele confere o rótulo na nametable, o HP atual e máximo em RAM, a barra do HUD e o retorno ao gameplay no nível 2. Com ganhos de 1, 10 e 255, verificou as transições de 4/5 HP para 5/6, 14/15 e 255/255, respectivamente.
+
+Impacto de desempenho: não medido.
 
 ## Fluxo de execução
 
@@ -122,7 +139,7 @@ if ((dirty_flags & DIRTY_XP) != 0U) {
 - **Zero Page:** 28 bytes utilizados (inalterado, 0 bytes adicionados).
 - **OAM Shadow:** 256 bytes (inalterado; HUD usa 0 sprites).
 - **RAM Geral (DATA + BSS):** 219 bytes utilizados de 512 bytes (37 DATA + 182 BSS; 293 bytes livres).
-- **PRG-ROM:** 10.307 bytes utilizados de 32.768 bytes (31,5% da capacidade, restando 22.461 bytes livres / 68,5% de folga).
+- **PRG-ROM** Usa 10.370 de 32.768 bytes, incluindo a imagem de `DATA` e os vetores. O bônus configurável acrescenta 26 bytes em relação a `c2c8675` e deixa 22.398 bytes livres.
 - **CHR-ROM:** 8.192 bytes (4 KiB sprites na tabela 0 + 4 KiB background na tabela 1).
 
 ## O que observar no Mesen

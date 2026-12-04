@@ -1,0 +1,72 @@
+{
+  "format": "nes-foundry-metasprite",
+  "version": 1,
+  "name": "Soldier",
+  "spriteSize": "8x8",
+  "patternTable": 0,
+  "sprites": [
+    {
+      "x": -20,
+      "y": -34,
+      "tile": 1,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -12,
+      "y": -34,
+      "tile": 2,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -12,
+      "y": -42,
+      "tile": 0,
+      "palette": 0,
+      "flipX": true,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -20,
+      "y": -42,
+      "tile": 0,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -28,
+      "y": -26,
+      "tile": 3,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -20,
+      "y": -26,
+      "tile": 4,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    },
+    {
+      "x": -12,
+      "y": -26,
+      "tile": 5,
+      "palette": 0,
+      "flipX": false,
+      "flipY": false,
+      "behindBackground": false
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "format": "nes-foundry-metasprites",
+  "version": 1,
+  "metasprites": [
+    {
+      "id": "c547c316-82be-4e97-b3d2-5cfd37b40bbe",
+      "name": "Soldier",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "id": "090c7a5e-9ea1-443c-b98e-cf79a4824cfe",
+          "x": -8,
+          "y": -8,
+          "tile": 1,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "128d303a-0b86-4e5a-8796-bed8c168f2cd",
+          "x": 0,
+          "y": -8,
+          "tile": 2,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "d5f14eef-c487-4f35-8b07-539376c85a1f",
+          "x": 0,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": true,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "80dc168a-5cca-4812-9e36-b54028b824e2",
+          "x": -8,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "eca090e2-faf7-42a9-8830-11c2bded7e24",
+          "x": -16,
+          "y": 0,
+          "tile": 3,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "f66281d8-fbd2-4cc6-ac9f-1581c2221554",
+          "x": -8,
+          "y": 0,
+          "tile": 4,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "c8eb1b11-3d41-4532-9d4b-545cad9257ed",
+          "x": 0,
+          "y": 0,
+          "tile": 5,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "id": "abf2a1b9-f0b4-4fca-b8d9-bc259df56ba3",
+      "name": "Bat",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "id": "d03bce9f-af52-4789-8a08-46ab6f24a3fa",
+          "x": -8,
+          "y": -8,
+          "tile": 10,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "89d49fc8-04ec-4538-a4da-ad796dcd33fb",
+          "x": 0,
+          "y": -8,
+          "tile": 11,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "id": "70eefb67-51af-41b9-99c9-dd51be2f4d0b",
+      "name": "Test",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "id": "3511caeb-8a5b-4556-bf8f-4f714a1a3d12",
+          "x": -18,
+          "y": -4,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "d522780e-a274-40e0-89a2-3746b35297e8",
+          "x": -6,
+          "y": 0,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "67e780ea-441d-4713-8a77-cc5f4e82838d",
+          "x": -3,
+          "y": -4,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "0a013f76-c129-48fb-9feb-f1f38b6b4e0d",
+          "x": 14,
+          "y": 3,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "8e0ad827-3f08-41d3-be92-4e8dd439d6c5",
+          "x": -6,
+          "y": 14,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "31d13e69-882b-4bf8-8436-e7f290364301",
+          "x": 13,
+          "y": -4,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "06ce252e-0280-498f-8054-3e5aba7f672c",
+          "x": 15,
+          "y": -36,
+          "tile": 15,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "b4b2cdc2-962c-4405-a16d-87011a3bce8a",
+          "x": -46,
+          "y": -116,
+          "tile": 8,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "ed933ab6-97dd-4294-b599-57360e042f42",
+          "x": -22,
+          "y": -73,
+          "tile": 11,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "8e106dcd-d52b-4ef2-bc7f-13b73e62ca0f",
+          "x": 8,
+          "y": -112,
+          "tile": 20,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "id": "85323d46-7a8c-4f45-9f5d-f33d950d77e3",
+      "name": "Soldier2",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "id": "1101c7d9-0826-488c-ac65-d4193cd46c52",
+          "x": -8,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "f5f6ee9f-ae0a-4065-b5c7-f7c84d31ef5d",
+          "x": 0,
+          "y": -16,
+          "tile": 0,
+          "palette": 0,
+          "flipX": true,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "f346ab2e-0d59-4ba7-af4f-9050e9ef88ef",
+          "x": -8,
+          "y": -8,
+          "tile": 1,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "47d1333a-9e44-466b-aeec-6c2320437a4b",
+          "x": 0,
+          "y": -8,
+          "tile": 2,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "ef9ea530-b84b-493c-bfb0-102ac165793d",
+          "x": -16,
+          "y": 0,
+          "tile": 3,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "f3d09ba6-f7b6-48a6-a329-d8637812910e",
+          "x": -8,
+          "y": 0,
+          "tile": 6,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "90cbdd3e-54c0-45ca-8c9f-3940ba3d65bf",
+          "x": 0,
+          "y": 0,
+          "tile": 7,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    },
+    {
+      "id": "4099bd65-101d-45a5-98fc-fd6a0fc2eda8",
+      "name": "Bat2",
+      "spriteSize": "8x8",
+      "patternTable": 0,
+      "sprites": [
+        {
+          "id": "f0e7ff9e-5684-4260-ab81-faf683ab6394",
+          "x": -8,
+          "y": -8,
+          "tile": 12,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        },
+        {
+          "id": "b47d838e-e7a0-4d91-80b8-52a75c084b74",
+          "x": 0,
+          "y": -8,
+          "tile": 13,
+          "palette": 0,
+          "flipX": false,
+          "flipY": false,
+          "behindBackground": false
+        }
+      ]
+    }
+  ]
+}

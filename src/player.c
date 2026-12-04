@@ -203,6 +203,14 @@ void player_add_xp(uint16_t amount)
     }
 }
 
+static uint8_t apply_level_up_hp_gain(uint8_t hp)
+{
+    if (hp > UINT8_MAX - LEVEL_UP_HP_GAIN) {
+        return UINT8_MAX;
+    }
+    return (uint8_t)(hp + LEVEL_UP_HP_GAIN);
+}
+
 void player_apply_level_up(uint8_t choice_index)
 {
     if (player.xp >= player.next_level_xp) {
@@ -234,12 +242,8 @@ void player_apply_level_up(uint8_t choice_index)
         /* Placeholder: Sword upgrade */
         break;
     case 1U:
-        if (player.max_hp < UINT8_MAX) {
-            ++player.max_hp;
-        }
-        if (player.hp < UINT8_MAX) {
-            ++player.hp;
-        }
+        player.max_hp = apply_level_up_hp_gain(player.max_hp);
+        player.hp = apply_level_up_hp_gain(player.hp);
         break;
     case 2U:
         /* Placeholder: Speed upgrade */

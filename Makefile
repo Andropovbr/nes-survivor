@@ -48,7 +48,7 @@ $(BUILD_DIR):
 $(PERF_BUILD_DIR):
 	$(PYTHON) tools/build_dir.py create-performance
 
-$(BUILD_DIR)/c_%.s: src/%.c | $(BUILD_DIR)
+$(BUILD_DIR)/c_%.s: src/%.c include/tuning.h | $(BUILD_DIR)
 	$(CC65) $(CFLAGS) --add-source -o $@ $<
 
 $(BUILD_DIR)/c_%.o: $(BUILD_DIR)/c_%.s
@@ -59,7 +59,7 @@ $(BUILD_DIR)/%.o: src/%.s | $(BUILD_DIR)
 
 $(BUILD_DIR)/chr.o: assets/game.chr
 
-$(PERF_BUILD_DIR)/c_%.s: src/%.c | $(PERF_BUILD_DIR)
+$(PERF_BUILD_DIR)/c_%.s: src/%.c include/tuning.h | $(PERF_BUILD_DIR)
 	$(CC65) $(CFLAGS) -DPLAYER_INITIAL_HP=255U --add-source -o $@ $<
 
 $(PERF_BUILD_DIR)/c_%.o: $(PERF_BUILD_DIR)/c_%.s

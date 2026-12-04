@@ -1,0 +1,42 @@
+{
+  "format": "nes-foundry-animations",
+  "version": 1,
+  "animations": [
+    {
+      "id": "668d6e38-28eb-422d-ba29-4c3ab9fae74d",
+      "name": "Soldier Walking",
+      "ticksPerSecond": 60,
+      "playbackMode": "loop",
+      "frames": [
+        {
+          "id": "2aab455a-ef2c-41e7-bf51-610d6462a1cf",
+          "metaspriteId": "c547c316-82be-4e97-b3d2-5cfd37b40bbe",
+          "durationTicks": 12
+        },
+        {
+          "id": "ad145892-d987-41e9-bf7f-97ef15956862",
+          "metaspriteId": "85323d46-7a8c-4f45-9f5d-f33d950d77e3",
+          "durationTicks": 12
+        }
+      ]
+    },
+    {
+      "id": "9dc63056-60e3-456e-b927-2609c433bfd8",
+      "name": "Bat Flying",
+      "ticksPerSecond": 60,
+      "playbackMode": "loop",
+      "frames": [
+        {
+          "id": "b17a108d-eaa5-4289-b9fc-bb106b63701d",
+          "metaspriteId": "abf2a1b9-f0b4-4fca-b8d9-bc259df56ba3",
+          "durationTicks": 12
+        },
+        {
+          "id": "581ba0bd-1dbb-47d9-a76b-102e65f37c64",
+          "metaspriteId": "4099bd65-101d-45a5-98fc-fd6a0fc2eda8",
+          "durationTicks": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "format": "nes-foundry-project",
+  "version": 5,
+  "name": "NES Survivor",
+  "tiles": "data/tiles.json",
+  "palette": "data/palette.json",
+  "maps": "data/maps.json",
+  "metasprites": "data/metasprites.json",
+  "animations": "data/animations.json"
+}
